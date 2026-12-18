@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur Studio — Selestic Auto</title>
+<meta name="description" content="Composez votre sellerie dans un rendu de studio : matière, teinte, motif et couleur des coutures. Aperçu illustratif, finitions confirmées par l’atelier.">
+<meta name="theme-color" content="#0a0c0b">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body data-page="simulateur">
+<header id="header"></header>
+<main>
+<section class="st" id="st" aria-label="Simulateur de sellerie en rendu de studio">
+  <canvas class="st-cv" id="st-cv" role="img" aria-label="Intérieur en cuir noir matelassé, rendu de studio"></canvas>
+  <div class="st-shade" aria-hidden="true"></div>
+  <div class="st-top">
+    <p class="st-brand"><span>Selestic</span> Studio</p>
+    <nav class="st-tabs" id="st-tabs" role="tablist" aria-label="Catégories d’options"></nav>
+    <a class="st-3d" href="simulateur.html">Version 3D interactive</a>
+  </div>
+  <aside class="st-cards" id="st-cards" aria-live="polite"></aside>
+  <div class="st-foot">
+    <div class="st-sum"><small>Votre configuration</small><ul id="st-sum"></ul></div>
+    <a class="st-cta" id="st-devis" href="devis.html">Demander un devis</a>
+  </div>
+  <p class="st-legal">Aperçu illustratif généré pour la démonstration : teintes, matières et finitions réelles confirmées par l’atelier lors du devis.</p>
+  <div class="st-load" id="st-load" role="status">Chargement du rendu…</div>
+</section>
+</main>
+<footer id="footer"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/studio.js"></script>
+</body>
+</html>

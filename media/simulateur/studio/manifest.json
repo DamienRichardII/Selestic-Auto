@@ -1,0 +1,610 @@
+{
+ "version": 2,
+ "zones": [
+  {
+   "id": "sieges",
+   "label": "Sièges",
+   "base": "cuir|noir|losanges",
+   "focus": 0.6,
+   "thread": {
+    "exclude": [
+     [
+      0.44,
+      0.55,
+      0.485,
+      0.61
+     ]
+    ]
+   },
+   "dims": [
+    {
+     "id": "mat",
+     "label": "Matière",
+     "kind": "cards",
+     "intro": "Le toucher et le grain du cuir ou du textile.",
+     "options": [
+      {
+       "id": "cuir",
+       "label": "Cuir nappa",
+       "short": "Lisse, grain fin",
+       "thumb": "media/simulateur/studio/t-cuir.jpg"
+      },
+      {
+       "id": "alcantara",
+       "label": "Alcantara",
+       "short": "Microfibre mate, effet daim",
+       "thumb": "media/simulateur/studio/t-alcantara.jpg"
+      }
+     ]
+    },
+    {
+     "id": "col",
+     "label": "Teinte",
+     "kind": "swatches",
+     "intro": "La couleur principale de la sellerie.",
+     "options": [
+      {
+       "id": "noir",
+       "label": "Noir",
+       "hex": "#151515"
+      },
+      {
+       "id": "gris",
+       "label": "Gris",
+       "hex": "#a9adb2"
+      },
+      {
+       "id": "creme",
+       "label": "Crème",
+       "hex": "#e6d9bd"
+      },
+      {
+       "id": "cognac",
+       "label": "Cognac",
+       "hex": "#b5612a"
+      },
+      {
+       "id": "bleu",
+       "label": "Bleu nuit",
+       "hex": "#1d2f55"
+      },
+      {
+       "id": "vert",
+       "label": "Vert racing",
+       "hex": "#1f4a31"
+      },
+      {
+       "id": "rouge",
+       "label": "Rouge",
+       "hex": "#8e1a22"
+      }
+     ]
+    },
+    {
+     "id": "pat",
+     "label": "Motif",
+     "kind": "cards",
+     "intro": "Le matelassage de l’assise et du dossier.",
+     "options": [
+      {
+       "id": "losanges",
+       "label": "Losanges",
+       "short": "Matelassage en diamant",
+       "thumb": "media/simulateur/studio/t-losanges.jpg"
+      },
+      {
+       "id": "lignes",
+       "label": "Lignes",
+       "short": "Matelassage horizontal",
+       "thumb": "media/simulateur/studio/t-lignes.jpg"
+      },
+      {
+       "id": "uni",
+       "label": "Uni",
+       "short": "Sans matelassage",
+       "thumb": "media/simulateur/studio/t-uni.jpg"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "cuir|noir|losanges": {
+     "image": "media/simulateur/studio/cuir-noir-losanges.jpg",
+     "small": "media/simulateur/studio/cuir-noir-losanges-m.jpg",
+     "thread": true
+    },
+    "cuir|noir|lignes": {
+     "image": "media/simulateur/studio/cuir-noir-lignes.jpg",
+     "small": "media/simulateur/studio/cuir-noir-lignes-m.jpg",
+     "thread": true
+    },
+    "cuir|noir|uni": {
+     "image": "media/simulateur/studio/cuir-noir-uni.jpg",
+     "small": "media/simulateur/studio/cuir-noir-uni-m.jpg",
+     "thread": true
+    },
+    "cuir|cognac|losanges": {
+     "image": "media/simulateur/studio/cuir-cognac-losanges.jpg",
+     "small": "media/simulateur/studio/cuir-cognac-losanges-m.jpg",
+     "thread": false
+    },
+    "cuir|creme|losanges": {
+     "image": "media/simulateur/studio/cuir-creme-losanges.jpg",
+     "small": "media/simulateur/studio/cuir-creme-losanges-m.jpg",
+     "thread": true
+    },
+    "cuir|gris|losanges": {
+     "image": "media/simulateur/studio/cuir-gris-losanges.jpg",
+     "small": "media/simulateur/studio/cuir-gris-losanges-m.jpg",
+     "thread": true
+    },
+    "cuir|bleu|losanges": {
+     "image": "media/simulateur/studio/cuir-bleu-losanges.jpg",
+     "small": "media/simulateur/studio/cuir-bleu-losanges-m.jpg",
+     "thread": true
+    },
+    "cuir|vert|losanges": {
+     "image": "media/simulateur/studio/cuir-vert-losanges.jpg",
+     "small": "media/simulateur/studio/cuir-vert-losanges-m.jpg",
+     "thread": true
+    },
+    "alcantara|noir|losanges": {
+     "image": "media/simulateur/studio/alcantara-noir-losanges.jpg",
+     "small": "media/simulateur/studio/alcantara-noir-losanges-m.jpg",
+     "thread": true
+    },
+    "alcantara|gris|losanges": {
+     "image": "media/simulateur/studio/alcantara-gris-losanges.jpg",
+     "small": "media/simulateur/studio/alcantara-gris-losanges-m.jpg",
+     "thread": true
+    },
+    "cuir|cognac|lignes": {
+     "image": "media/simulateur/studio/cuir-cognac-lignes.jpg",
+     "small": "media/simulateur/studio/cuir-cognac-lignes-m.jpg",
+     "thread": false
+    },
+    "cuir|cognac|uni": {
+     "image": "media/simulateur/studio/cuir-cognac-uni.jpg",
+     "small": "media/simulateur/studio/cuir-cognac-uni-m.jpg",
+     "thread": false
+    },
+    "cuir|creme|lignes": {
+     "image": "media/simulateur/studio/cuir-creme-lignes.jpg",
+     "small": "media/simulateur/studio/cuir-creme-lignes-m.jpg",
+     "thread": true
+    },
+    "cuir|creme|uni": {
+     "image": "media/simulateur/studio/cuir-creme-uni.jpg",
+     "small": "media/simulateur/studio/cuir-creme-uni-m.jpg",
+     "thread": true
+    },
+    "cuir|gris|lignes": {
+     "image": "media/simulateur/studio/cuir-gris-lignes.jpg",
+     "small": "media/simulateur/studio/cuir-gris-lignes-m.jpg",
+     "thread": true
+    },
+    "cuir|gris|uni": {
+     "image": "media/simulateur/studio/cuir-gris-uni.jpg",
+     "small": "media/simulateur/studio/cuir-gris-uni-m.jpg",
+     "thread": true
+    },
+    "cuir|bleu|lignes": {
+     "image": "media/simulateur/studio/cuir-bleu-lignes.jpg",
+     "small": "media/simulateur/studio/cuir-bleu-lignes-m.jpg",
+     "thread": true
+    },
+    "cuir|bleu|uni": {
+     "image": "media/simulateur/studio/cuir-bleu-uni.jpg",
+     "small": "media/simulateur/studio/cuir-bleu-uni-m.jpg",
+     "thread": true
+    },
+    "cuir|vert|lignes": {
+     "image": "media/simulateur/studio/cuir-vert-lignes.jpg",
+     "small": "media/simulateur/studio/cuir-vert-lignes-m.jpg",
+     "thread": true
+    },
+    "cuir|vert|uni": {
+     "image": "media/simulateur/studio/cuir-vert-uni.jpg",
+     "small": "media/simulateur/studio/cuir-vert-uni-m.jpg",
+     "thread": true
+    },
+    "cuir|rouge|losanges": {
+     "image": "media/simulateur/studio/cuir-rouge-losanges.jpg",
+     "small": "media/simulateur/studio/cuir-rouge-losanges-m.jpg",
+     "thread": false
+    },
+    "alcantara|noir|lignes": {
+     "image": "media/simulateur/studio/alcantara-noir-lignes.jpg",
+     "small": "media/simulateur/studio/alcantara-noir-lignes-m.jpg",
+     "thread": true
+    },
+    "alcantara|noir|uni": {
+     "image": "media/simulateur/studio/alcantara-noir-uni.jpg",
+     "small": "media/simulateur/studio/alcantara-noir-uni-m.jpg",
+     "thread": true
+    }
+   }
+  },
+  {
+   "id": "volant",
+   "label": "Volant",
+   "base": "cuir-noir",
+   "focus": 0.6,
+   "intro": "Rénovation, changement ou couvre-volant sur mesure.",
+   "dims": [
+    {
+     "id": "opt",
+     "label": "Finition",
+     "kind": "cards",
+     "options": [
+      {
+       "id": "cuir-noir",
+       "label": "Cuir noir",
+       "short": "Lisse, fil rouge",
+       "thumb": "media/simulateur/studio/volant/t-cuir-noir.jpg"
+      },
+      {
+       "id": "cuir-noir-perfore",
+       "label": "Cuir noir perforé",
+       "short": "Prise en main sportive",
+       "thumb": "media/simulateur/studio/volant/t-cuir-noir-perfore.jpg"
+      },
+      {
+       "id": "alcantara-noir",
+       "label": "Alcantara noir",
+       "short": "Microfibre mate",
+       "thumb": "media/simulateur/studio/volant/t-alcantara-noir.jpg"
+      },
+      {
+       "id": "cuir-blanc",
+       "label": "Cuir blanc",
+       "short": "Contraste lumineux",
+       "thumb": "media/simulateur/studio/volant/t-cuir-blanc.jpg"
+      },
+      {
+       "id": "carbone",
+       "label": "Carbone",
+       "short": "Jante en fibre de carbone",
+       "thumb": "media/simulateur/studio/volant/t-carbone.jpg"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "cuir-noir": {
+     "image": "media/simulateur/studio/volant/cuir-noir.jpg",
+     "small": "media/simulateur/studio/volant/cuir-noir-m.jpg",
+     "thread": false
+    },
+    "cuir-noir-perfore": {
+     "image": "media/simulateur/studio/volant/cuir-noir-perfore.jpg",
+     "small": "media/simulateur/studio/volant/cuir-noir-perfore-m.jpg",
+     "thread": false
+    },
+    "alcantara-noir": {
+     "image": "media/simulateur/studio/volant/alcantara-noir.jpg",
+     "small": "media/simulateur/studio/volant/alcantara-noir-m.jpg",
+     "thread": false
+    },
+    "cuir-blanc": {
+     "image": "media/simulateur/studio/volant/cuir-blanc.jpg",
+     "small": "media/simulateur/studio/volant/cuir-blanc-m.jpg",
+     "thread": false
+    },
+    "carbone": {
+     "image": "media/simulateur/studio/volant/carbone.jpg",
+     "small": "media/simulateur/studio/volant/carbone-m.jpg",
+     "thread": false
+    }
+   }
+  },
+  {
+   "id": "ceintures",
+   "label": "Ceintures",
+   "base": "noir",
+   "focus": 0.5,
+   "intro": "Sangles de sécurité de la couleur de votre choix.",
+   "dims": [
+    {
+     "id": "opt",
+     "label": "Couleur",
+     "kind": "swatches",
+     "options": [
+      {
+       "id": "noir",
+       "label": "Noir",
+       "hex": "#1b1b1b"
+      },
+      {
+       "id": "rouge",
+       "label": "Rouge",
+       "hex": "#c0161f"
+      },
+      {
+       "id": "orange",
+       "label": "Orange",
+       "hex": "#e8650f"
+      },
+      {
+       "id": "bleu",
+       "label": "Bleu",
+       "hex": "#1f4fc4"
+      },
+      {
+       "id": "jaune",
+       "label": "Jaune",
+       "hex": "#e6b800"
+      },
+      {
+       "id": "vert",
+       "label": "Vert",
+       "hex": "#1d7a3a"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "noir": {
+     "image": "media/simulateur/studio/ceintures/noir.jpg",
+     "small": "media/simulateur/studio/ceintures/noir-m.jpg",
+     "thread": false
+    },
+    "rouge": {
+     "image": "media/simulateur/studio/ceintures/rouge.jpg",
+     "small": "media/simulateur/studio/ceintures/rouge-m.jpg",
+     "thread": false
+    },
+    "orange": {
+     "image": "media/simulateur/studio/ceintures/orange.jpg",
+     "small": "media/simulateur/studio/ceintures/orange-m.jpg",
+     "thread": false
+    },
+    "bleu": {
+     "image": "media/simulateur/studio/ceintures/bleu.jpg",
+     "small": "media/simulateur/studio/ceintures/bleu-m.jpg",
+     "thread": false
+    },
+    "jaune": {
+     "image": "media/simulateur/studio/ceintures/jaune.jpg",
+     "small": "media/simulateur/studio/ceintures/jaune-m.jpg",
+     "thread": false
+    },
+    "vert": {
+     "image": "media/simulateur/studio/ceintures/vert.jpg",
+     "small": "media/simulateur/studio/ceintures/vert-m.jpg",
+     "thread": false
+    }
+   }
+  },
+  {
+   "id": "portes",
+   "label": "Portes",
+   "base": "cuir-noir-losanges",
+   "focus": 0.5,
+   "intro": "Rénovation et personnalisation des panneaux de portes.",
+   "dims": [
+    {
+     "id": "opt",
+     "label": "Finition",
+     "kind": "cards",
+     "options": [
+      {
+       "id": "cuir-noir-losanges",
+       "label": "Cuir noir losanges",
+       "short": "Contre-porte matelassée",
+       "thumb": "media/simulateur/studio/portes/t-cuir-noir-losanges.jpg"
+      },
+      {
+       "id": "alcantara-noir",
+       "label": "Alcantara noir",
+       "short": "Microfibre mate",
+       "thumb": "media/simulateur/studio/portes/t-alcantara-noir.jpg"
+      },
+      {
+       "id": "cuir-cognac",
+       "label": "Cuir cognac",
+       "short": "Chaleureux",
+       "thumb": "media/simulateur/studio/portes/t-cuir-cognac.jpg"
+      },
+      {
+       "id": "cuir-creme",
+       "label": "Cuir crème",
+       "short": "Lumineux",
+       "thumb": "media/simulateur/studio/portes/t-cuir-creme.jpg"
+      },
+      {
+       "id": "cuir-bleu",
+       "label": "Cuir bleu nuit",
+       "short": "Sobre et profond",
+       "thumb": "media/simulateur/studio/portes/t-cuir-bleu.jpg"
+      },
+      {
+       "id": "cuir-vert",
+       "label": "Cuir vert racing",
+       "short": "Sportif et élégant",
+       "thumb": "media/simulateur/studio/portes/t-cuir-vert.jpg"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "cuir-noir-losanges": {
+     "image": "media/simulateur/studio/portes/cuir-noir-losanges.jpg",
+     "small": "media/simulateur/studio/portes/cuir-noir-losanges-m.jpg",
+     "thread": false
+    },
+    "alcantara-noir": {
+     "image": "media/simulateur/studio/portes/alcantara-noir.jpg",
+     "small": "media/simulateur/studio/portes/alcantara-noir-m.jpg",
+     "thread": false
+    },
+    "cuir-cognac": {
+     "image": "media/simulateur/studio/portes/cuir-cognac.jpg",
+     "small": "media/simulateur/studio/portes/cuir-cognac-m.jpg",
+     "thread": false
+    },
+    "cuir-creme": {
+     "image": "media/simulateur/studio/portes/cuir-creme.jpg",
+     "small": "media/simulateur/studio/portes/cuir-creme-m.jpg",
+     "thread": false
+    },
+    "cuir-bleu": {
+     "image": "media/simulateur/studio/portes/cuir-bleu.jpg",
+     "small": "media/simulateur/studio/portes/cuir-bleu-m.jpg",
+     "thread": false
+    },
+    "cuir-vert": {
+     "image": "media/simulateur/studio/portes/cuir-vert.jpg",
+     "small": "media/simulateur/studio/portes/cuir-vert-m.jpg",
+     "thread": false
+    }
+   }
+  },
+  {
+   "id": "ciel",
+   "label": "Ciel de toit",
+   "base": "tissu-noir",
+   "focus": 0.5,
+   "intro": "Rénovation ou création de ciels de toit.",
+   "dims": [
+    {
+     "id": "opt",
+     "label": "Finition",
+     "kind": "cards",
+     "options": [
+      {
+       "id": "tissu-noir",
+       "label": "Tissu noir",
+       "short": "Finition d’origine",
+       "thumb": "media/simulateur/studio/ciel-de-toit/t-tissu-noir.jpg"
+      },
+      {
+       "id": "alcantara-noir",
+       "label": "Alcantara noir",
+       "short": "Microfibre mate",
+       "thumb": "media/simulateur/studio/ciel-de-toit/t-alcantara-noir.jpg"
+      },
+      {
+       "id": "tissu-gris-clair",
+       "label": "Tissu gris clair",
+       "short": "Habitacle aéré",
+       "thumb": "media/simulateur/studio/ciel-de-toit/t-tissu-gris-clair.jpg"
+      },
+      {
+       "id": "tissu-beige",
+       "label": "Tissu beige",
+       "short": "Ambiance chaleureuse",
+       "thumb": "media/simulateur/studio/ciel-de-toit/t-tissu-beige.jpg"
+      },
+      {
+       "id": "rouge-et-noir",
+       "label": "Rouge et noir",
+       "short": "Personnalisation sur mesure",
+       "thumb": "media/simulateur/studio/ciel-de-toit/t-rouge-et-noir.jpg"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "tissu-noir": {
+     "image": "media/simulateur/studio/ciel-de-toit/tissu-noir.jpg",
+     "small": "media/simulateur/studio/ciel-de-toit/tissu-noir-m.jpg",
+     "thread": false
+    },
+    "alcantara-noir": {
+     "image": "media/simulateur/studio/ciel-de-toit/alcantara-noir.jpg",
+     "small": "media/simulateur/studio/ciel-de-toit/alcantara-noir-m.jpg",
+     "thread": false
+    },
+    "tissu-gris-clair": {
+     "image": "media/simulateur/studio/ciel-de-toit/tissu-gris-clair.jpg",
+     "small": "media/simulateur/studio/ciel-de-toit/tissu-gris-clair-m.jpg",
+     "thread": false
+    },
+    "tissu-beige": {
+     "image": "media/simulateur/studio/ciel-de-toit/tissu-beige.jpg",
+     "small": "media/simulateur/studio/ciel-de-toit/tissu-beige-m.jpg",
+     "thread": false
+    },
+    "rouge-et-noir": {
+     "image": "media/simulateur/studio/ciel-de-toit/rouge-et-noir.jpg",
+     "small": "media/simulateur/studio/ciel-de-toit/rouge-et-noir-m.jpg",
+     "thread": false
+    }
+   }
+  },
+  {
+   "id": "tableau",
+   "label": "Tableau de bord",
+   "base": "cuir-noir",
+   "focus": 0.5,
+   "intro": "Recouvrement du tableau de bord.",
+   "dims": [
+    {
+     "id": "opt",
+     "label": "Finition",
+     "kind": "cards",
+     "options": [
+      {
+       "id": "cuir-noir",
+       "label": "Cuir noir",
+       "short": "Surpiqûres rouges",
+       "thumb": "media/simulateur/studio/tableau-de-bord/t-cuir-noir.jpg"
+      },
+      {
+       "id": "alcantara-noir",
+       "label": "Alcantara noir",
+       "short": "Microfibre mate",
+       "thumb": "media/simulateur/studio/tableau-de-bord/t-alcantara-noir.jpg"
+      },
+      {
+       "id": "cuir-cognac",
+       "label": "Cuir cognac",
+       "short": "Chaleureux",
+       "thumb": "media/simulateur/studio/tableau-de-bord/t-cuir-cognac.jpg"
+      },
+      {
+       "id": "cuir-creme",
+       "label": "Cuir crème",
+       "short": "Lumineux",
+       "thumb": "media/simulateur/studio/tableau-de-bord/t-cuir-creme.jpg"
+      },
+      {
+       "id": "cuir-bleu",
+       "label": "Cuir bleu nuit",
+       "short": "Sobre et profond",
+       "thumb": "media/simulateur/studio/tableau-de-bord/t-cuir-bleu.jpg"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "cuir-noir": {
+     "image": "media/simulateur/studio/tableau-de-bord/cuir-noir.jpg",
+     "small": "media/simulateur/studio/tableau-de-bord/cuir-noir-m.jpg",
+     "thread": false
+    },
+    "alcantara-noir": {
+     "image": "media/simulateur/studio/tableau-de-bord/alcantara-noir.jpg",
+     "small": "media/simulateur/studio/tableau-de-bord/alcantara-noir-m.jpg",
+     "thread": false
+    },
+    "cuir-cognac": {
+     "image": "media/simulateur/studio/tableau-de-bord/cuir-cognac.jpg",
+     "small": "media/simulateur/studio/tableau-de-bord/cuir-cognac-m.jpg",
+     "thread": false
+    },
+    "cuir-creme": {
+     "image": "media/simulateur/studio/tableau-de-bord/cuir-creme.jpg",
+     "small": "media/simulateur/studio/tableau-de-bord/cuir-creme-m.jpg",
+     "thread": false
+    },
+    "cuir-bleu": {
+     "image": "media/simulateur/studio/tableau-de-bord/cuir-bleu.jpg",
+     "small": "media/simulateur/studio/tableau-de-bord/cuir-bleu-m.jpg",
+     "thread": false
+    }
+   }
+  }
+ ]
+}
