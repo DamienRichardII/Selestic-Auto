@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://selesticauto.vercel.app/sitemap.xml
