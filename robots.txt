@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /supabase/
 
 Sitemap: https://selesticauto.vercel.app/sitemap.xml

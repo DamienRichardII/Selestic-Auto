@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Espace admin — Selestic Auto</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{padding:0}
+.ad{max-width:1100px;margin:0 auto;padding:28px 16px 80px}
+.ad-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.ad-top h1{font-family:var(--serif);font-size:1.7rem}
+.ad-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.ad-tabs button,.ad .sm{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;font:inherit;font-size:.85rem}
+.ad-tabs button.on{background:var(--green);border-color:var(--green-b)}
+.ad .sm.danger{color:#ff9d9d}
+.login{max-width:380px;margin:12vh auto 0}
+.req,.stk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.req-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.req-h b{font-size:1.02rem}
+.kind{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-l);margin-right:8px}
+.req pre{white-space:pre-wrap;font:inherit;font-size:.88rem;color:#cfd6d2;background:#0c100e;border-radius:10px;padding:12px;margin:10px 0}
+.req .meta{font-size:.85rem;color:var(--mut)}
+.req .meta a{color:var(--gold-l)}
+.ph-l{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ph-l img{width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.req-a{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.req-a select{background:#0c100e;border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:8px 12px}
+.st-nouveau{border-left:3px solid var(--gold)}
+.stk{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center}
+.stk img{width:90px;height:68px;object-fit:cover;border-radius:8px;background:#0c100e}
+.stk .off{opacity:.5}
+.err{color:#ff9d9d;font-size:.88rem;margin-top:10px}
+.empty{color:var(--mut);padding:30px 0}
+@media(max-width:600px){.stk{grid-template-columns:70px 1fr}.stk>div:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body data-page="admin">
+<div class="ad" id="app"></div>
+<script src="js/supa.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

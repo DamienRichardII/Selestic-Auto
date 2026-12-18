@@ -2,12 +2,12 @@
 (function () {
   "use strict";
   var D = window.SELESTIC, C = D.contact;
-  var FORM_ENDPOINT = ""; // URL d'un service de formulaire (ex. Formspree). Vide = ouverture du mail pré-rempli.
+  /* Envoi des formulaires : Supabase (js/supa.js). Sans Supabase, repli sur le mail pré-rempli. */
   var page = document.body.dataset.page || "";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var vis = function (img) { var u = !img ? "" : (img.indexOf("/") > -1 ? "../" + img : "../assets/img/" + img); return '<div class="visual"' + (u ? ' style="--img:url(\'' + esc(u) + '\')"' : "") + "></div>"; };
+  var vis = function (img) { var u = !img ? "" : /^https?:/.test(img) ? img : (img.indexOf("/") > -1 ? "../" + img : "../assets/img/" + img); return '<div class="visual"' + (u ? ' style="--img:url(\'' + esc(u) + '\')"' : "") + "></div>"; };
   var ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var ICON = {
     phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
@@ -200,11 +200,15 @@
   /* ---------- Stock ---------- */
   var sg = $("#stock-grid");
   if (sg) {
-    var scat = "Tout", sf = $("#stock-filters");
-    var cl = ["Tout"]; D.stock.forEach(function (s) { if (cl.indexOf(s.cat) < 0) cl.push(s.cat); });
-    sf.innerHTML = cl.map(function (f) { return '<button class="chip' + (f === scat ? " on" : "") + '" data-f="' + esc(f) + '">' + esc(f) + "</button>"; }).join("");
+    var scat = "Tout", sf = $("#stock-filters"), STK = D.stock;
+    var drawF = function () {
+      var cl = ["Tout"]; STK.forEach(function (s) { if (cl.indexOf(s.cat) < 0) cl.push(s.cat); });
+      if (cl.indexOf(scat) < 0) scat = "Tout";
+      sf.innerHTML = cl.map(function (f) { return '<button class="chip' + (f === scat ? " on" : "") + '" data-f="' + esc(f) + '">' + esc(f) + "</button>"; }).join("");
+    };
+    drawF();
     var drawS = function () {
-      var list = D.stock.filter(function (s) { return scat === "Tout" || s.cat === scat; });
+      var list = STK.filter(function (s) { return scat === "Tout" || s.cat === scat; });
       sg.innerHTML = list.length ? list.map(function (s) {
         var det = [s.matiere, s.couleur].filter(Boolean).join(" · ");
         return '<article class="prod rv"><div class="ph">' + vis(s.img) + '</div><div class="bd"><span class="eyebrow">' + esc(s.cat) + "</span><h3>" + esc(s.nom) + "</h3>" + (det ? '<span class="note-small">' + esc(det) + "</span>" : "") + "<p>" + esc(s.desc) + '</p><div class="row"><span class="price">' + (s.prix ? esc(s.prix) + " €" : "Prix sur demande") + '</span><span class="badge">Disponible immédiatement</span></div><a class="btn btn-primary" style="margin-top:12px" href="devis.html?stock=' + encodeURIComponent(s.nom) + '">Réserver</a></div></article>';
@@ -213,6 +217,11 @@
     };
     sf.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; scat = b.dataset.f; $$(".chip", sf).forEach(function (c) { c.classList.toggle("on", c === b); }); drawS(); });
     drawS();
+    // Stock géré depuis Supabase (espace admin). En cas d’échec, on garde les exemples de data.js.
+    if (window.SUPA) SUPA.getStock().then(function (rows) {
+      STK = rows.map(function (r) { return { id: r.id, cat: r.cat, nom: r.nom, desc: r.description, couleur: r.couleur, matiere: r.matiere, prix: r.prix ? String(Number(r.prix)) : null, img: r.image_url }; });
+      drawF(); drawS();
+    }).catch(function () {});
   }
 
   /* ---------- Formulaires ---------- */
@@ -227,7 +236,8 @@
     var pre = qs.get("p"), sel = $('[name="prestation"]', f);
     if (pre && sel) { var pp = D.prestations.filter(function (x) { return x.slug === pre; })[0]; if (pp) sel.value = pp.titre; }
   }
-  function send(f, subject, okEl) {
+  var simData = null;
+  function send(f, subject, okEl, kind) {
     if ($(".hp", f) && $(".hp input", f).value) return; // anti-spam
     var data = {}, lines = [];
     $$("input,select,textarea", f).forEach(function (el) {
@@ -235,16 +245,29 @@
       if (el.type === "checkbox" && !el.checked) return;
       data[el.name] = el.value; if (el.value) lines.push(el.dataset.label + " : " + el.value);
     });
-    var files = $$('input[type="file"]', f).reduce(function (n, i) { return n + i.files.length; }, 0);
-    var done = function () { okEl.classList.add("show"); okEl.scrollIntoView({ behavior: "smooth", block: "center" }); f.reset(); };
-    if (FORM_ENDPOINT) {
-      var fd = new FormData(f);
-      fetch(FORM_ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw 0; done(); }).catch(function () { okEl.textContent = "L’envoi a échoué. Appelez-nous au " + C.tel + "."; okEl.classList.add("show"); });
-    } else {
-      var body = lines.join("\n") + (files ? "\n\n(Photos : merci de les joindre à ce mail ou de les envoyer par WhatsApp au " + C.tel + ".)" : "");
-      location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      done();
+    var fileEls = $$('input[type="file"]', f), allFiles = [];
+    fileEls.forEach(function (i) { for (var k = 0; k < i.files.length; k++) allFiles.push(i.files[k]); });
+    var okText = okEl.textContent, btn = $('button[type="submit"]', f);
+    var done = function (txt) { okEl.textContent = txt || okText; okEl.classList.add("show"); okEl.scrollIntoView({ behavior: "smooth", block: "center" }); f.reset(); };
+    var fail = function () { okEl.textContent = "L’envoi a échoué. Appelez-nous au " + C.tel + " ou écrivez à " + C.email + "."; okEl.classList.add("show"); };
+    if (window.SUPA) {
+      if (btn) btn.disabled = true;
+      var summary = lines.join("\n");
+      (allFiles.length ? SUPA.uploadPhotos(allFiles) : Promise.resolve([])).then(function (urls) {
+        var skip = { nom: 1, email: 1, tel: 1, website: 1 }, det = {};
+        Object.keys(data).forEach(function (k) { if (!skip[k] && data[k]) det[k] = data[k]; });
+        return SUPA.insertRequest({
+          kind: kind === "devis" && simData ? "simulateur" : kind,
+          nom: String(data.nom || "").slice(0, 120), email: String(data.email || "").slice(0, 200), tel: String(data.tel || "").slice(0, 40),
+          summary: summary.slice(0, 6000), details: det, sim: simData, photos: urls
+        });
+      }).then(function () { done("Merci ! Votre demande a bien été envoyée. Selestic reviendra vers vous rapidement."); simData = null; })
+        .catch(fail).then(function () { if (btn) btn.disabled = false; });
+      return;
     }
+    var body = lines.join("\n") + (allFiles.length ? "\n\n(Photos : merci de les joindre à ce mail ou de les envoyer par WhatsApp au " + C.tel + ".)" : "");
+    location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    done();
   }
   var fd = $("#form-devis");
   if (fd) {
@@ -256,11 +279,12 @@
         var sd = JSON.parse(sm), dsc = $('[name="description"]', fd), sid = "", sl = sd;
         if (sd && !Array.isArray(sd)) { sid = String(sd.id || "").replace(/[^\w-]/g, "").slice(0, 24); sl = sd.lines || []; }
         sl = sl.slice(0, 30).map(function (l) { return String(l).slice(0, 160); });
-        dsc.value = (sid ? "Simulateur 3D Selestic — projet " + sid + "\n" : "Configuration du simulateur Selestic :\n") + sl.map(function (l) { return "- " + l; }).join("\n") + "\n";
+        simData = { id: sid, lines: sl };
+        dsc.value = (sid ? "Simulateur Studio Selestic — projet " + sid + "\n" : "Configuration du simulateur Selestic :\n") + sl.map(function (l) { return "- " + l; }).join("\n") + "\n";
       } catch (e) {}
     }
     var st = qs.get("stock"); if (st) $('[name="description"]', fd).value = "Produit en stock concerné : " + st + "\n";
-    fd.addEventListener("submit", function (e) { e.preventDefault(); send(fd, "Demande de devis — Selestic Auto", $("#msg-devis")); });
+    fd.addEventListener("submit", function (e) { e.preventDefault(); send(fd, "Demande de devis — Selestic Auto", $("#msg-devis"), "devis"); });
   }
   var fr = $("#form-rdv");
   if (fr) {
@@ -273,7 +297,7 @@
     fr.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!slotIn.value) { $("#slot-err").textContent = "Merci de choisir un créneau."; return; }
-      $("#slot-err").textContent = ""; send(fr, "Demande de rendez-vous — Selestic Auto", $("#msg-rdv"));
+      $("#slot-err").textContent = ""; send(fr, "Demande de rendez-vous — Selestic Auto", $("#msg-rdv"), "rdv");
       $$(".slot", slots).forEach(function (s) { s.classList.remove("on"); });
     });
   }
