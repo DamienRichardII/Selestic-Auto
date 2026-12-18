@@ -15,7 +15,11 @@
       '<button class="btn btn-primary" type="submit">Se connecter</button><p class="err">' + esc(msg || "") + "</p></form>";
     document.getElementById("lf").onsubmit = function (ev) {
       ev.preventDefault(); var f = ev.target;
-      S.login(f.e.value.trim(), f.p.value).then(main).catch(function () { loginView("Identifiants incorrects."); });
+      S.login(f.e.value.trim(), f.p.value).then(main).catch(function (x) {
+        var m = ""; try { m = JSON.parse(x.message).error_code || ""; } catch (e) { m = String(x && x.message || x); }
+        var t = { invalid_credentials: "E-mail ou mot de passe incorrect.", email_not_confirmed: "Compte non confirmé : recréez-le avec « Auto Confirm User ».", over_request_rate_limit: "Trop d’essais, patientez quelques minutes." };
+        loginView(t[m] || "Connexion impossible (" + m.slice(0, 80) + ").");
+      });
     };
   }
   function shell(inner) {
