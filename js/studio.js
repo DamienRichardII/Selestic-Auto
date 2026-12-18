@@ -241,6 +241,6 @@
     st.classList.add("ready"); setTimeout(function () { if (loadEl) loadEl.hidden = true; }, 900);
     (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () { M.zones.forEach(prefetch); });
   }).catch(function () {
-    loadEl.textContent = "Le rendu n’a pas pu être chargé. Essayez la version 3D du simulateur.";
+    loadEl.textContent = "Le rendu n’a pas pu être chargé. Rechargez la page.";
   });
 })();

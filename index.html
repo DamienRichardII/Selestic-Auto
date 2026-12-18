@@ -26,6 +26,7 @@
     <div class="hero-cta"><a class="btn btn-primary" href="prestations.html">Découvrir nos prestations</a><a class="btn btn-ghost" href="devis.html">Demander un devis</a></div>
   </div>
 </section>
+<script>if(matchMedia("(max-width:600px)").matches)document.documentElement.classList.add("trust-wait")</script>
 <div class="trust"><div class="wrap"><div class="trust-in">
   <div><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 18M15 3l-3 18"/></svg><span>Matériaux<br>premium</span></div>
   <div><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8l11 9M8.5 16l11-9"/></svg><span>Travail sur mesure<br>et artisanal</span></div>
@@ -78,6 +79,7 @@
 
 </main>
 <footer id="footer"></footer>
+<script>(function(){var t=document.querySelector(".trust");if(!t)return;function f(){if(scrollY>40){t.classList.add("on");removeEventListener("scroll",f)}}addEventListener("scroll",f,{passive:true});f()})()</script>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
