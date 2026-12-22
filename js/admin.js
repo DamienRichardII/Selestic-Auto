@@ -24,10 +24,10 @@
   }
   function shell(inner) {
     var s = S.session();
-    app.innerHTML = '<div class="ad-top"><h1>Selestic · Admin</h1><div><span class="meta" style="color:var(--mut);font-size:.85rem;margin-right:10px">' + esc(s && s.email) +
+    app.innerHTML = '<div class="ad-top"><h1>Selestic · Admin</h1><div><span class="meta" style="color:var(--mut);font-size:.85rem;margin-right:10px">' + esc(window.ADMIN_OPEN ? "MODE OUVERT (sans connexion)" : s && s.email) +
       '</span><button class="sm" id="out">Déconnexion</button></div></div>' +
-      '<div class="ad-tabs"><button data-t="demandes" class="' + (tab === "demandes" ? "on" : "") + '">Demandes</button><button data-t="stock" class="' + (tab === "stock" ? "on" : "") + '">Stock</button></div><div id="pane">' + inner + "</div>";
-    document.getElementById("out").onclick = function () { S.logout(); loginView(); };
+      '<div class="ad-tabs"><button data-t="demandes" class="' + (tab === "demandes" ? "on" : "") + '">Demandes</button><button data-t="stock" class="' + (tab === "stock" ? "on" : "") + '">Stock</button><button data-t="real" class="' + (tab === "real" ? "on" : "") + '">Réalisations</button><button data-t="planning" class="' + (tab === "planning" ? "on" : "") + '">Planning</button></div><div id="pane">' + inner + "</div>";
+    document.getElementById("out").onclick = function () { S.logout(); if (window.ADMIN_OPEN) return location.reload(); loginView(); };
     [].forEach.call(app.querySelectorAll(".ad-tabs button"), function (b) { b.onclick = function () { tab = b.dataset.t; main(); }; });
   }
   function fail(e) {
@@ -103,6 +103,61 @@
     };
   }
 
-  function main() { if (!S.session()) return loginView(); (tab === "stock" ? stock : demandes)(); }
+  /* ---------- Réalisations (photos ajoutées par le client) ---------- */
+  var RCATS = ["Sièges", "Volants", "Ciels de toit", "Ceintures", "Panneaux de portes", "Sièges chauffants", "Personnalisation"], redit = null;
+  function real() {
+    shell('<p class="empty">Chargement…</p>');
+    S.a("/rest/v1/gallery?select=*&order=sort.asc,id.desc").then(drawReal).catch(fail);
+  }
+  function drawReal(rows) {
+    var e = redit || {};
+    var form = '<form class="form" id="rf" style="margin-bottom:22px"><h3 style="margin-bottom:6px">' + (e.id ? "Modifier la réalisation" : "Ajouter une réalisation") + '</h3><p class="meta" style="color:var(--mut);font-size:.85rem;margin-bottom:14px">Elle apparaît en premier sur la page Réalisations et l’accueil.</p><div class="grid2">' +
+      '<div class="field"><label>Catégorie</label><select name="cat">' + RCATS.map(function (c) { return "<option" + (c === (e.cat || RCATS[0]) ? " selected" : "") + ">" + c + "</option>"; }).join("") + "</select></div>" +
+      '<div class="field"><label>Titre *</label><input name="titre" required maxlength="120" value="' + esc(e.titre) + '"></div>' +
+      '<div class="field"><label>Véhicule</label><input name="vehicule" value="' + esc(e.vehicule) + '"></div>' +
+      '<div class="field"><label>Prestation</label><input name="prestation" value="' + esc(e.prestation) + '"></div>' +
+      '<div class="field"><label>Matières</label><input name="matieres" value="' + esc(e.matieres) + '"></div>' +
+      '<div class="field"><label>Couleurs</label><input name="couleurs" value="' + esc(e.couleurs) + '"></div>' +
+      '<div class="field"><label>Temps de réalisation</label><input name="temps" value="' + esc(e.temps) + '"></div>' +
+      '<div class="field"><label>Photo ' + (e.id ? "(vide = garder l’actuelle)" : "*") + '</label><input name="img" type="file" accept="image/*"' + (e.id ? "" : " required") + "></div></div>" +
+      '<label style="display:flex;gap:8px;align-items:center;margin-bottom:14px"><input type="checkbox" name="published"' + (e.id ? (e.published ? " checked" : "") : " checked") + "> Visible sur le site</label>" +
+      '<button class="btn btn-primary" type="submit">' + (e.id ? "Enregistrer" : "Ajouter") + "</button>" + (e.id ? ' <button class="sm" type="button" id="rcx">Annuler</button>' : "") + '<p class="err" id="rferr"></p></form>';
+    document.getElementById("pane").innerHTML = form + (rows.length ? rows.map(function (r) {
+      return '<div class="stk"><img src="' + esc(safeUrl(r.image_url)) + '" alt=""><div class="' + (r.published ? "" : "off") + '"><b>' + esc(r.titre) + '</b><div class="meta" style="color:var(--mut);font-size:.85rem">' + esc([r.cat, r.vehicule, r.matieres].filter(Boolean).join(" · ")) + (r.published ? "" : " · masquée") + '</div></div><div class="req-a"><button class="sm" data-re="' + r.id + '">Modifier</button><button class="sm danger" data-rd="' + r.id + '">Supprimer</button></div></div>';
+    }).join("") : '<p class="empty">Aucune photo ajoutée pour l’instant. Les réalisations d’origine du site restent affichées.</p>');
+    var byId = {}; rows.forEach(function (r) { byId[r.id] = r; });
+    [].forEach.call(document.querySelectorAll("[data-re]"), function (b) { b.onclick = function () { redit = byId[b.dataset.re]; drawReal(rows); window.scrollTo(0, 0); }; });
+    [].forEach.call(document.querySelectorAll("[data-rd]"), function (b) { b.onclick = function () { if (confirm("Supprimer cette réalisation ?")) S.a("/rest/v1/gallery?id=eq." + b.dataset.rd, { method: "DELETE" }).then(real).catch(fail); }; });
+    var cx = document.getElementById("rcx"); if (cx) cx.onclick = function () { redit = null; drawReal(rows); };
+    document.getElementById("rf").onsubmit = function (ev) {
+      ev.preventDefault(); var f = ev.target, err = document.getElementById("rferr"), btn = f.querySelector("button[type=submit]"); err.textContent = ""; btn.disabled = true;
+      var file = f.img.files[0];
+      (file ? S.uploadImage("gallery", file) : Promise.resolve(e.image_url || "")).then(function (url) {
+        var row = { cat: f.cat.value, titre: f.titre.value.trim(), vehicule: f.vehicule.value.trim(), prestation: f.prestation.value.trim(), matieres: f.matieres.value.trim(), couleurs: f.couleurs.value.trim(), temps: f.temps.value.trim(), image_url: url, published: f.published.checked };
+        var h = { "Content-Type": "application/json", Prefer: "return=minimal" };
+        return e.id ? S.a("/rest/v1/gallery?id=eq." + e.id, { method: "PATCH", headers: h, body: JSON.stringify(row) }) : S.a("/rest/v1/gallery", { method: "POST", headers: h, body: JSON.stringify(row) });
+      }).then(function () { redit = null; real(); }).catch(function (x) { btn.disabled = false; err.textContent = "Échec de l’enregistrement : " + (x && x.message || x); });
+    };
+  }
+
+  /* ---------- Planning : jours fermés ---------- */
+  function planning() {
+    shell('<p class="empty">Chargement…</p>');
+    S.a("/rest/v1/closed_days?select=*&order=day.asc").then(function (rows) {
+      var today = new Date().toISOString().slice(0, 10);
+      document.getElementById("pane").innerHTML = '<form class="form" id="pf" style="margin-bottom:22px;max-width:520px"><h3 style="margin-bottom:6px">Fermer un jour</h3><p class="meta" style="color:var(--mut);font-size:.85rem;margin-bottom:14px">Les jours fermés ne sont plus proposés aux clients dans le calendrier de rendez-vous (les dimanches sont déjà fermés).</p>' +
+        '<div class="grid2"><div class="field"><label>Jour</label><input type="date" name="day" min="' + today + '" required></div><div class="field"><label>Motif (facultatif)</label><input name="reason" maxlength="80" placeholder="Congés, complet…"></div></div>' +
+        '<button class="btn btn-primary" type="submit">Fermer ce jour</button><p class="err" id="pferr"></p></form>' +
+        (rows.length ? rows.map(function (r) { return '<div class="stk" style="grid-template-columns:1fr auto"><div><b>' + new Date(r.day + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + '</b><div class="meta" style="color:var(--mut);font-size:.85rem">' + esc(r.reason) + '</div></div><button class="sm danger" data-pd="' + esc(r.day) + '">Rouvrir</button></div>'; }).join("") : '<p class="empty">Aucun jour fermé.</p>');
+      [].forEach.call(document.querySelectorAll("[data-pd]"), function (b) { b.onclick = function () { S.a("/rest/v1/closed_days?day=eq." + b.dataset.pd, { method: "DELETE" }).then(planning).catch(fail); }; });
+      document.getElementById("pf").onsubmit = function (ev) {
+        ev.preventDefault(); var f = ev.target;
+        S.a("/rest/v1/closed_days", { method: "POST", headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify({ day: f.day.value, reason: f.reason.value.trim() }) })
+          .then(planning).catch(function (x) { document.getElementById("pferr").textContent = "Échec : " + (x && x.message || x); });
+      };
+    }).catch(fail);
+  }
+
+  function main() { if (!window.ADMIN_OPEN && !S.session()) return loginView(); ({ stock: stock, real: real, planning: planning }[tab] || demandes)(); }
   main();
 })();

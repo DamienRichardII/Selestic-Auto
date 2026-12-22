@@ -58,6 +58,8 @@
       return Promise.all(list.map(function (f) { return shrink(f).then(function (b) { return b ? upload("request-photos", b) : null; }); }))
         .then(function (u) { return u.filter(Boolean); });
     },
+    getClosedDays: function () { return req("/rest/v1/closed_days?select=day&day=gte." + new Date().toISOString().slice(0, 10)); },
+    getGallery: function () { return req("/rest/v1/gallery?select=*&order=sort.asc,id.desc"); },
     getStock: function () { return req("/rest/v1/stock?select=*&order=sort.asc,id.desc"); },
 
     /* ---- admin ---- */
@@ -69,6 +71,7 @@
     },
     logout: function () { S._save(null); },
     token: function () {
+      if (window.ADMIN_OPEN) return Promise.resolve(null); // mode temporaire sans connexion (voir supabase/temp-admin-ouvert.sql)
       var s = S.session(); if (!s) return Promise.reject(new Error("no session"));
       if (Date.now() < s.exp) return Promise.resolve(s.access);
       return req("/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh }) })
@@ -76,7 +79,8 @@
         .catch(function (e) { S._save(null); throw e; });
     },
     a: function (path, opt) { return S.token().then(function (t) { return req(path, opt, t); }); },
-    uploadStock: function (file) { return S.token().then(function (t) { return shrink(file).then(function (b) { if (!b) throw new Error("image invalide"); return upload("stock", b, t); }); }); }
+    uploadImage: function (bucket, file) { return S.token().then(function (t) { return shrink(file).then(function (b) { if (!b) throw new Error("image invalide"); return upload(bucket, b, t); }); }); },
+    uploadStock: function (file) { return S.uploadImage("stock", file); }
   };
   window.SUPA = S;
 })();

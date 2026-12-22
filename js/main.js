@@ -125,6 +125,8 @@
     if (!p.ba || !p.ba.length) return "";
     return '<section style="padding-top:0"><div class="wrap"><div class="sec-head"><div><span class="eyebrow">Transformation</span><h2>Avant / Après</h2><p>Faites glisser la barre pour voir la différence.</p></div></div>' + p.ba.map(function (id) { var b = D.avantApres.filter(function (x) { return x.id === id; })[0]; return b ? '<div style="margin-bottom:36px">' + baHTML(b) + "</div>" : ""; }).join("") + "</div></section>";
   }
+  var SIMZ = { "renovation-sieges": "sieges", "renovation-cuir": "sieges", "sieges-chauffants": "sieges", "sieges-electriques": "sieges", "sieges-ventiles": "sieges", "personnalisation-sur-mesure": "sieges", "reparation": "sieges",
+    "renovation-volants": "volant", "changement-volant": "volant", "couvre-volants": "volant", "ceintures": "ceintures", "panneaux-portes": "portes", "ciel-de-toit": "ciel", "tableau-de-bord": "tableau" };
   var fiche = $("#fiche");
   if (fiche) {
     var slug = new URLSearchParams(location.search).get("p");
@@ -135,11 +137,11 @@
       var etapes = p.etapes || D.etapesGeneriques;
       var devisUrl = "devis.html?p=" + p.slug;
       var body = '<section class="fiche-hero">' + vis(p.img) + '<div class="wrap"><a class="eyebrow" href="prestations.html">← Prestations</a><h1 style="margin-top:10px">' + esc(p.titre) + "</h1><p>" + esc(p.accroche) + '</p><div class="hero-cta" style="margin-top:26px">' +
-        (p.prochainement ? '<span class="tag" style="position:static">Prochainement</span>' : '<a class="btn btn-primary" href="' + devisUrl + '">Demander un devis</a><a class="btn btn-ghost" href="rendez-vous.html?p=' + p.slug + '">Réserver</a>') + "</div></div></section>";
+        (p.prochainement ? '<span class="tag" style="position:static">Prochainement</span>' : '<a class="btn btn-primary" href="' + devisUrl + '">Demander un devis</a><a class="btn btn-ghost" href="rendez-vous.html?p=' + p.slug + '">Réserver</a>' + (SIMZ[p.slug] ? '<a class="btn btn-gold" href="simulateur.html#' + SIMZ[p.slug] + '">Simuler cette prestation</a>' : "")) + "</div></div></section>";
       if (p.prochainement) {
         body += '<section><div class="wrap"><div class="notice">Cette catégorie est en développement : ce service n’est pas encore disponible. Selestic prépare la création de pièces en carbone.</div><p style="margin-top:24px"><a class="btn btn-gold" href="contact.html">Nous contacter</a></p></div></section>';
       } else {
-        body += '<section><div class="wrap split"><div><span class="eyebrow">Notre méthode</span><h2 style="margin:8px 0 22px">Comment ça se passe ?</h2><ol class="steps">' + etapes.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + '</ol></div>' +
+        body += '<section><div class="wrap split"><div><span class="eyebrow">Étapes de réalisation</span><h2 style="margin:8px 0 22px">Un travail de précision, étape par étape</h2><ol class="steps">' + etapes.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + '</ol></div>' +
           '<div class="panel"><span class="eyebrow">Matériaux disponibles</span><h3 style="margin:8px 0 14px">Le choix des matières</h3><ul class="checks">' + D.matieresGeneriques.map(function (m) { return "<li>" + m + "</li>"; }).join("") + '</ul><p class="note-small">Matières, couleurs et finitions : nous vous conseillons lors du devis.</p></div></div></section>' +
           '<section style="padding-top:0"><div class="wrap"><div class="infos">' +
           '<div class="info"><span class="eyebrow">Durée</span><p>' + esc(p.duree || "Selon le projet.") + "</p></div>" +
@@ -172,10 +174,19 @@
   if (baAll) { baAll.innerHTML = D.avantApres.map(function (b) { return '<div style="margin-bottom:44px">' + baHTML(b) + "</div>"; }).join(""); initBA(); }
 
   /* ---------- Réalisations : accueil + galerie + lightbox ---------- */
-  var rs = $("#real-strip");
-  if (rs) rs.innerHTML = D.realisations.slice(0, 4).map(function (r) {
-    return '<a class="it rv" href="realisations.html">' + vis(r.img) + '<span class="cap">' + esc(r.titre) + "</span></a>";
-  }).join("");
+  var rs = $("#real-strip"), galDraw = null;
+  var drawStrip = function () {
+    if (rs) rs.innerHTML = D.realisations.slice(0, 4).map(function (r) {
+      return '<a class="it rv" href="realisations.html">' + vis(r.img) + '<span class="cap">' + esc(r.titre) + "</span></a>";
+    }).join("");
+  };
+  drawStrip();
+  // photos ajoutées par le client depuis l’espace admin : placées en premier
+  if (window.SUPA && (rs || $("#gallery"))) SUPA.getGallery().then(function (rows) {
+    if (!rows.length) return;
+    D.realisations = rows.map(function (r) { return { id: "g" + r.id, cat: r.cat, titre: r.titre, vehicule: r.vehicule, prestation: r.prestation, matieres: r.matieres, couleurs: r.couleurs, temps: r.temps, img: r.image_url }; }).concat(D.realisations);
+    drawStrip(); if (galDraw) galDraw();
+  }).catch(function () {});
 
   var gal = $("#gallery");
   if (gal) {
@@ -187,6 +198,7 @@
       gal.innerHTML = list.length ? list.map(function (r) { return '<button class="it rv" data-id="' + r.id + '">' + vis(r.img) + '<span class="cap"><small>' + esc(r.cat) + "</small>" + esc(r.titre) + "</span></button>"; }).join("") : '<p class="empty" style="grid-column:1/-1">Aucune réalisation dans cette catégorie pour le moment.</p>';
       reveal();
     };
+    galDraw = draw;
     fl.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; cur = b.dataset.f; $$(".chip", fl).forEach(function (c) { c.classList.toggle("on", c === b); }); draw(); });
     gal.addEventListener("click", function (e) {
       var b = e.target.closest(".it"); if (!b) return;
@@ -243,7 +255,7 @@
     $$("input,select,textarea", f).forEach(function (el) {
       if (!el.name || el.type === "file" || el.closest(".hp")) return;
       if (el.type === "checkbox" && !el.checked) return;
-      data[el.name] = el.value; if (el.value) lines.push(el.dataset.label + " : " + el.value);
+      data[el.name] = el.value; if (el.value && el.dataset.label) lines.push(el.dataset.label + " : " + el.value);
     });
     var fileEls = $$('input[type="file"]', f), allFiles = [];
     fileEls.forEach(function (i) { for (var k = 0; k < i.files.length; k++) allFiles.push(i.files[k]); });
@@ -278,7 +290,7 @@
         // accepte l’ancien format (liste de lignes) et celui du simulateur 3D { id, lines }
         var sd = JSON.parse(sm), dsc = $('[name="description"]', fd), sid = "", sl = sd;
         if (sd && !Array.isArray(sd)) { sid = String(sd.id || "").replace(/[^\w-]/g, "").slice(0, 24); sl = sd.lines || []; }
-        sl = sl.slice(0, 30).map(function (l) { return String(l).slice(0, 160); });
+        sl = sl.slice(0, 30).map(function (l) { return String(l).slice(0, 320); });
         simData = { id: sid, lines: sl };
         dsc.value = (sid ? "Simulateur Studio Selestic — projet " + sid + "\n" : "Configuration du simulateur Selestic :\n") + sl.map(function (l) { return "- " + l; }).join("\n") + "\n";
       } catch (e) {}
@@ -289,16 +301,40 @@
   var fr = $("#form-rdv");
   if (fr) {
     fillSelects(fr);
-    var dt = $('[name="date"]', fr), today = new Date(); today.setDate(today.getDate() + 1);
-    dt.min = today.toISOString().slice(0, 10);
-    var slots = $("#slots"), slotIn = $('[name="creneau"]', fr);
-    slots.innerHTML = [9, 10, 11, 12, 14, 15, 16, 17, 18].map(function (h) { return '<button type="button" class="slot" data-h="' + h + 'h00">' + h + "h00</button>"; }).join("");
-    slots.addEventListener("click", function (e) { var b = e.target.closest(".slot"); if (!b) return; $$(".slot", slots).forEach(function (s) { s.classList.toggle("on", s === b); }); slotIn.value = b.dataset.h; });
+    var dIn = $('[name="date"]', fr), dIso = $('[name="date_iso"]', fr), pick = $("#cal-pick"), cal = $("#cal");
+    var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+    var t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    var minD = new Date(t0); minD.setDate(minD.getDate() + 1);
+    var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+    var closed = {}, view = new Date(minD.getFullYear(), minD.getMonth(), 1), sel = "";
+    var drawCal = function () {
+      var y = view.getFullYear(), m = view.getMonth(), first = (new Date(y, m, 1).getDay() + 6) % 7, n = new Date(y, m + 1, 0).getDate();
+      var h = '<div class="cal-h"><button type="button" data-n="-1" aria-label="Mois précédent"' + (view <= new Date(minD.getFullYear(), minD.getMonth(), 1) ? " disabled" : "") + '>‹</button><b>' + MOIS[m] + " " + y + '</b><button type="button" data-n="1" aria-label="Mois suivant">›</button></div><div class="cal-g">';
+      ["L", "M", "M", "J", "V", "S", "D"].forEach(function (x) { h += "<span>" + x + "</span>"; });
+      for (var k = 0; k < first; k++) h += "<i></i>";
+      for (var d = 1; d <= n; d++) {
+        var dd = new Date(y, m, d), id = iso(dd), off = dd < minD || dd.getDay() === 0 || closed[id];
+        h += '<button type="button" data-d="' + id + '"' + (off ? " disabled" : "") + (id === sel ? ' class="on"' : "") + ">" + d + "</button>";
+      }
+      cal.innerHTML = h + "</div>";
+    };
+    cal.addEventListener("click", function (e) {
+      var nb = e.target.closest("[data-n]");
+      if (nb) { view = new Date(view.getFullYear(), view.getMonth() + +nb.dataset.n, 1); drawCal(); return; }
+      var b = e.target.closest("[data-d]"); if (!b || b.disabled) return;
+      sel = b.dataset.d; var p = sel.split("-"), dt = new Date(+p[0], +p[1] - 1, +p[2]);
+      var txt = JOURS[dt.getDay()] + " " + dt.getDate() + " " + MOIS[dt.getMonth()] + " " + dt.getFullYear();
+      dIn.value = txt; dIso.value = sel; pick.textContent = "Jour retenu : " + txt; $("#slot-err").textContent = ""; drawCal();
+    });
+    drawCal();
+    // jours fermés (congés, complet) gérés depuis l’espace admin
+    if (window.SUPA) SUPA.getClosedDays().then(function (rows) { rows.forEach(function (r) { closed[r.day] = 1; }); drawCal(); }).catch(function () {});
     fr.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!slotIn.value) { $("#slot-err").textContent = "Merci de choisir un créneau."; return; }
+      if (!dIso.value) { $("#slot-err").textContent = "Merci de choisir un jour."; return; }
       $("#slot-err").textContent = ""; send(fr, "Demande de rendez-vous — Selestic Auto", $("#msg-rdv"), "rdv");
-      $$(".slot", slots).forEach(function (s) { s.classList.remove("on"); });
+      sel = ""; dIn.value = ""; dIso.value = ""; pick.textContent = ""; setTimeout(drawCal, 50);
     });
   }
 

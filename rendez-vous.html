@@ -21,10 +21,10 @@
 <fieldset><legend>Prestation et véhicule</legend><div class="grid2">
 <div class="field"><label for="r-pres">Prestation *</label><select id="r-pres" name="prestation" data-label="Prestation" data-opt="prestations" required></select></div>
 <div class="field"><label for="r-veh">Votre véhicule *</label><input id="r-veh" name="vehicule" data-label="Véhicule (type, marque, modèle)" placeholder="Type, marque, modèle" required></div></div></fieldset>
-<fieldset><legend>Date et créneau souhaités</legend>
-<div class="field" style="max-width:260px"><label for="r-date">Date souhaitée *</label><input id="r-date" name="date" data-label="Date souhaitée" type="date" required></div>
-<div class="field"><label>Créneau *</label><div class="slots" id="slots"></div><input type="hidden" name="creneau" data-label="Créneau"><span id="slot-err" class="note-small" style="color:#e6c878"></span></div>
-<p class="note-small">Horaires : 9h00 – 19h00, sur rendez-vous.</p></fieldset>
+<fieldset><legend>Jour souhaité</legend>
+<div class="field"><label>Choisissez un jour *</label><div class="cal" id="cal"></div><div class="cal-pick" id="cal-pick" aria-live="polite"></div>
+<input type="hidden" name="date" data-label="Jour souhaité"><input type="hidden" name="date_iso"><span id="slot-err" class="note-small" style="color:#e6c878"></span></div>
+<p class="note-small">Selestic vous confirme ensuite l’heure exacte du rendez-vous.</p></fieldset>
 <fieldset style="margin-top:14px"><legend>Vos coordonnées</legend><div class="grid2">
 <div class="field"><label for="r-nom">Nom *</label><input id="r-nom" name="nom" data-label="Nom" autocomplete="name" required></div>
 <div class="field"><label for="r-tel">Téléphone *</label><input id="r-tel" name="tel" data-label="Téléphone" type="tel" autocomplete="tel" required></div></div>

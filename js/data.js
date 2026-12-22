@@ -10,7 +10,7 @@ window.SELESTIC = {
     telHref: "+33768911172",
     whatsapp: "https://wa.me/33768911172",
     email: "leonbouquet1112@gmail.com",
-    adresse: "61 route du Moulin d’Aulnay, 91510 Leuville-sur-Orge",
+    adresse: "Leuville-sur-Orge (91)",
     horaires: "9h00 – 19h00 · sur rendez-vous",
     instagram: "https://www.instagram.com/selestic_auto/",
     tiktok: "https://www.tiktok.com/@selestic_auto"
@@ -20,6 +20,7 @@ window.SELESTIC = {
     { id: "sellerie-renovation", titre: "Sellerie & Rénovation", intro: "Rénovation, restauration et création sur mesure de vos intérieurs." },
     { id: "confort-technologie", titre: "Confort & Technologie", intro: "Transformez votre confort de conduite." },
     { id: "personnalisation", titre: "Personnalisation", intro: "Matières, couleurs, combinaisons : des créations uniques." },
+    { id: "exterieur", titre: "Vitres & échappement", intro: "Vitres teintées et échappement." },
     { id: "projets-futurs", titre: "Projets futurs", intro: "Les prochains projets de Selestic." }
   ],
 
@@ -53,6 +54,9 @@ window.SELESTIC = {
       accroche: "Remplacement et personnalisation de ceintures de sécurité.",
       duree: "2 ceintures : un peu plus d’une demi-journée. 5 ceintures : environ une journée, avec possibilité de dépasser légèrement selon le véhicule.", delai: null, prix: null, img: P("ceintures", 2), photos: PL("ceintures", [2, 1, 3, 6, 7, 8, 9, 13, 15, 20, 23, 24]), videos: VL("ceintures", [7, 9, 14, 16, 21, 24]), coloris: PL("coloris", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14]) },
 
+    { slug: "reparation", groupe: "sellerie-renovation", titre: "Réparation (brûlures, trous, accrocs)", court: "Réparation de brûlures, trous et accrocs",
+      accroche: "Brûlure de cigarette, trou, accroc ou déchirure : nous réparons localement votre sellerie sans tout refaire.",
+      duree: "Variable selon l’importance des dégâts.", delai: null, prix: null, img: "" },
     { slug: "sieges-chauffants", groupe: "confort-technologie", titre: "Sièges chauffants", court: "Installation de sièges chauffants",
       accroche: "Transformez votre confort de conduite avec l’installation de sièges chauffants intégrés directement dans votre sellerie.",
       etapes: ["Diagnostic du véhicule", "Dépose des éléments nécessaires", "Installation du système chauffant", "Intégration dans la sellerie", "Raccordement électrique", "Contrôle et tests", "Remontage"],
@@ -67,6 +71,13 @@ window.SELESTIC = {
     { slug: "personnalisation-sur-mesure", groupe: "personnalisation", titre: "Personnalisation intérieure sur mesure", court: "Choix des matières, couleurs et combinaisons",
       accroche: "Choix des matières, des couleurs, combinaisons de matières, créations uniques selon votre projet.",
       duree: "Sur devis selon le projet.", delai: null, prix: null, img: P("cielm", 2), photos: [P("couvre", 1), P("cielm", 2), P("ceintures", 2), P("ceintures", 15), P("couvre", 2)], videos: VL("cielm", [3]) },
+
+    { slug: "vitres-teintees", groupe: "exterieur", titre: "Vitres teintées", court: "Pose de vitres teintées",
+      accroche: "Intimité, confort thermique et look : la teinte de vos vitres, posée proprement.",
+      duree: "Variable selon le véhicule.", delai: null, prix: null, img: "" },
+    { slug: "echappement", groupe: "exterieur", titre: "Échappement", court: "Échappement et personnalisation",
+      accroche: "Sonorité et finition : installation et personnalisation de votre échappement.",
+      duree: "Variable selon le véhicule.", delai: null, prix: null, img: "" },
 
     { slug: "pieces-carbone", groupe: "projets-futurs", titre: "Pièces en carbone", court: "Création de pièces en carbone",
       accroche: "Création de pièces en carbone : un projet Selestic en cours de développement.",

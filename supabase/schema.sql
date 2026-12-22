@@ -93,3 +93,46 @@ end $$;
 drop trigger if exists on_request_created on public.requests;
 create trigger on_request_created after insert on public.requests
   for each row execute function public.notify_new_request();
+
+-- ============================================================
+-- 5) PLANNING (jours fermés) + RÉALISATIONS (photos ajoutées par le client)
+-- ============================================================
+create table if not exists public.closed_days (
+  day    date primary key,
+  reason text not null default ''
+);
+alter table public.closed_days enable row level security;
+drop policy if exists "public lit les jours fermés" on public.closed_days;
+create policy "public lit les jours fermés" on public.closed_days for select to anon, authenticated using (true);
+drop policy if exists "admin gère les jours fermés" on public.closed_days;
+create policy "admin gère les jours fermés" on public.closed_days for all to authenticated using (true) with check (true);
+
+create table if not exists public.gallery (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  cat         text not null,
+  titre       text not null check (char_length(titre) between 1 and 120),
+  vehicule    text not null default '',
+  prestation  text not null default '',
+  matieres    text not null default '',
+  couleurs    text not null default '',
+  temps       text not null default '',
+  image_url   text not null,
+  published   boolean not null default true,
+  sort        int not null default 0
+);
+alter table public.gallery enable row level security;
+drop policy if exists "public lit la galerie" on public.gallery;
+create policy "public lit la galerie" on public.gallery for select to anon, authenticated using (published = true);
+drop policy if exists "admin gère la galerie" on public.gallery;
+create policy "admin gère la galerie" on public.gallery for all to authenticated using (true) with check (true);
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
+  ('gallery', 'gallery', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "admin gère les fichiers" on storage.objects;
+create policy "admin gère les fichiers" on storage.objects
+  for all to authenticated
+  using (bucket_id in ('request-photos','stock','gallery'))
+  with check (bucket_id in ('request-photos','stock','gallery'));

@@ -202,15 +202,21 @@
     }
   }
   function modified(z) { return zs[z.id].key !== z.base; }
+  // détail complet d’une zone pour le devis : chaque réglage nommé, base ou modifié
+  function detailOf(z) {
+    var parts = zs[z.id].key.split("|"), e = z.variants[zs[z.id].key], out = [];
+    z.dims.forEach(function (d, i) { out.push(d.label + " : " + optLabel(z, i, parts[i])); });
+    if (z.thread && e.thread && thread !== "rouge") out.push("Fil de coutures : " + by(THREADS, thread).label.toLowerCase());
+    return z.label + " — " + out.join(" · ") + (modified(z) ? " (modifié)" : " (configuration de base)");
+  }
   function renderSummary() {
     var items = [], lines = [];
     M.zones.forEach(function (z) {
-      if (!modified(z) && !(z.thread && z === zone && zs[z.id].key && z.variants[zs[z.id].key].thread && thread !== "rouge")) return;
-      var t = z.label + " : " + labelOf(z), e = z.variants[zs[z.id].key];
-      if (z.thread && e.thread && thread !== "rouge") t += ", fil " + by(THREADS, thread).label.toLowerCase();
-      items.push(t); lines.push(t);
+      var mod = modified(z) || (z.thread && z.variants[zs[z.id].key].thread && thread !== "rouge");
+      if (mod) items.push(z.label + " : " + labelOf(z));
+      lines.push(detailOf(z));
     });
-    if (!items.length) { items.push("Configuration de base"); lines.push("Configuration de base (" + M.zones[0].label.toLowerCase() + " : " + labelOf(M.zones[0]) + ")"); }
+    if (!items.length) items.push("Configuration de base");
     sumEl.innerHTML = items.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
     var id = "STU-" + Date.now().toString(36).toUpperCase().slice(-6);
     devisEl.href = "devis.html?sim=" + encodeURIComponent(JSON.stringify({ v: 3, id: id, lines: lines }));
@@ -234,7 +240,7 @@
   fetch("media/simulateur/studio/manifest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) {
     M = m;
     M.zones.forEach(function (z) { Z[z.id] = z; zs[z.id] = { key: z.base, sub: z.dims.length > 1 ? z.dims[0].id : z.dims[0].id }; });
-    zone = M.zones[0];
+    zone = by(M.zones, (location.hash || "").slice(1)) || M.zones[0];
     renderZones(); renderCards(); renderSummary();
     return render(false);
   }).then(function () {
